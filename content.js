@@ -25,6 +25,9 @@
     CC: ".ytp-subtitles-button",
     VIDEO: "video.html5-main-video",
     PLAYER: "#movie_player",
+    RIGHT_CONTROLS: ".ytp-right-controls",
+    CONTROL_BAR: ".ytp-chrome-bottom",
+    CONTROL_BAR_ALT: ".ytp-chrome-controls",
   };
 
   const DEFAULT_VOICES = {
@@ -473,6 +476,84 @@
     if (pillEl) { pillEl.remove(); pillEl = null; dotEl = null; textEl = null; }
   }
 
+  /* ================= ปุ่มเต้าหู้ในแถบเครื่องเล่น ================= */
+
+  // วาดเต้าหู้เองเป็น SVG ในไฟล์เลย (แท่งเอียง ๆ หน้านวล มีแพนแพลงบนหน้า) — ไม่ต้องโหลดรูป
+  const TOFU_SVG =
+    '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<g transform="rotate(-18 12 12)">' +
+    '<rect x="5.2" y="6.2" width="13.6" height="11.6" rx="3.6" fill="#f5ecd0"/>' +
+    '<path d="M5.2 13.2h13.6v1a3.6 3.6 0 0 1-3.6 3.6H8.8a3.6 3.6 0 0 1-3.6-3.6z" fill="#e6dab4"/>' +
+    '<path d="M7.4 7.3q4.6-2 9.2 0l-1.5 3.1q-3.1-1.1-6.2 0z" fill="#ffffff" opacity="0.5"/>' +
+    '<circle cx="8.7" cy="12.1" r="0.85" fill="#ffffff" opacity="0.95"/>' +
+    '<circle cx="10.6" cy="12.5" r="0.5" fill="#ffffff" opacity="0.8"/>' +
+    '<rect x="5.2" y="6.2" width="13.6" height="11.6" rx="3.6" fill="none" stroke="#2a2a2a" stroke-width="1.3"/>' +
+    "</g></svg>";
+
+  let dubBtn = null;
+
+  async function onPlayerButtonClick(e) {
+    e.stopPropagation();
+    if (state.running) {
+      stopDub();
+      return;
+    }
+    // เอาค่าตั้งล่าสุดที่ popup เก็บไว้ (ยังไม่เคยตั้ง = ใช้ค่า default ไทย)
+    const { dubSettings } = await chrome.storage.local.get("dubSettings");
+    const s = dubSettings || {};
+    const lang = DEFAULT_VOICES[s.lang] ? s.lang : "th";
+    startDub({
+      lang,
+      voice: s.voice || DEFAULT_VOICES[lang] || DEFAULT_VOICES.th,
+      duck: s.duck !== false,
+      duckVolume: s.duckVolume ?? CONFIG.DUCK_VOLUME,
+      showText: s.showText !== false,
+    });
+  }
+
+  function createPlayerButton() {
+    const btn = document.createElement("button");
+    btn.id = "dub-btn";
+    btn.className = "dub-btn";
+    btn.title = "พากย์เสียง (คลิกเพื่อเริ่ม)";
+    btn.setAttribute("aria-label", "พากย์เสียง (เปิด/ปิด)");
+    btn.innerHTML =
+      '<span class="dub-btn-content">' + TOFU_SVG +
+      '<span class="dub-btn-indicator" aria-hidden="true"></span>' +
+      '<span class="dub-btn-status">Off</span></span>';
+    btn.addEventListener("click", onPlayerButtonClick);
+    return btn;
+  }
+
+  function setupPlayerButton() {
+    if (document.getElementById("dub-btn")) return;
+    const btn = createPlayerButton();
+    const right = document.querySelector(SELECTORS.RIGHT_CONTROLS);
+    if (right) {
+      // วางห่างจากขอบขวา 3 ปุ่ม ไม่ให้ทับปุ่มขยายจอ/มินิเพลเยอร์ของ YouTube
+      if (right.children.length >= 3) right.insertBefore(btn, right.children[right.children.length - 3]);
+      else right.appendChild(btn);
+    } else {
+      const bar = document.querySelector(SELECTORS.CONTROL_BAR) || document.querySelector(SELECTORS.CONTROL_BAR_ALT);
+      if (!bar) return; // ยังไม่มีแถบ — ตัวตรวจซ้ำด้านล่างจะลองใหม่
+      bar.appendChild(btn);
+    }
+    dubBtn = btn;
+    updatePlayerButton();
+  }
+
+  function updatePlayerButton() {
+    const btn = dubBtn || document.getElementById("dub-btn");
+    if (!btn) return;
+    dubBtn = btn;
+    let mode = "off";
+    if (state.running) mode = state.status === "loading" ? "loading" : "on";
+    else if (state.status === "error") mode = "error";
+    btn.className = "dub-btn " + mode;
+    btn.querySelector(".dub-btn-status").textContent = mode === "off" ? "Off" : "On";
+    btn.title = mode === "off" ? "พากย์เสียง (คลิกเพื่อเริ่ม)" : "คลิกเพื่อหยุดพากย์";
+  }
+
   /* ================= เริ่ม / หยุด ================= */
 
   async function startDub(settings) {
@@ -486,6 +567,7 @@
     state.translateRetryAt = 0;
     buildPill();
     setPill("กำลังเตรียมเสียงพากย์…", "loading");
+    updatePlayerButton();
 
     // หาวิดีโอ (รอสักครู่ถ้า SPA กำลังโหลด)
     for (let i = 0; i < 20 && !findVideo(); i++) {
@@ -522,6 +604,7 @@
     state.lastT = state.video.currentTime || 0;
     state.status = "running";
     setPill("", "running");
+    updatePlayerButton();
     state.timer = setInterval(tick, CONFIG.TICK_MS);
     tick();
   }
@@ -533,6 +616,7 @@
     state.running = false;
     state.gen++;
     setPill(message, "error");
+    updatePlayerButton();
     if (state.timer) { clearInterval(state.timer); state.timer = null; }
   }
 
@@ -551,6 +635,7 @@
     state.nextIdx = 0;
     state.audioCache.clear();
     removePill();
+    updatePlayerButton();
   }
 
   /* ================= ส่งออกซับเป็น .srt ================= */
@@ -621,6 +706,10 @@
   /* ================= อีเวนต์หน้าเว็บ ================= */
 
   listenPot();
+
+  // ปุ่มเต้าหู้ในแถบเครื่องเล่น — YouTube สร้างแถบช้า/สร้างใหม่ได้ จึงตรวจซ้ำเบา ๆ ตลอด
+  setupPlayerButton();
+  setInterval(() => { if (!document.getElementById("dub-btn")) setupPlayerButton(); }, 1500);
 
   // YouTube SPA เปลี่ยนวิดีโอ → หยุดงานเดิม (จะรอ user กดเริ่มใหม่)
   document.addEventListener("yt-navigate-start", () => {
