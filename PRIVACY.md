@@ -1,3 +1,30 @@
+# Privacy Policy — Wun Plae Phasa (วุ้นแปลภาษา)
+
+Last updated: August 27, 2026
+
+This extension has no server of its own, no account system, and no usage analytics of any kind.
+
+## Data that leaves your device
+
+- **Only the subtitle text of the video you chose to dub** is sent directly from your browser to Google Translate's public endpoints in order to (1) translate the subtitles and (2) synthesize the dubbed speech (text-to-speech) — the core function of this extension.
+- All such requests are sent without cookies or any identifying information, and nothing is stored on our side because we operate no server or database.
+
+## Data stored on your device
+
+- Your settings (language, voice, video ducking level, show-text option) are stored locally in `chrome.storage.local` on your device only. Uninstalling the extension removes everything immediately.
+
+## What this extension does not do
+
+- Does not collect, sell, or transfer user data to any third party (other than the translation/text-to-speech services above, which are directly required for its core function).
+- Does not track browsing history, clicks, scrolling, or keystrokes.
+- Does not use data for any purpose other than dubbing videos, and never for creditworthiness or lending purposes.
+
+## Contact
+
+Open an issue at [github.com/panupongkongkate/yt-dubber/issues](https://github.com/panupongkongkate/yt-dubber/issues)
+
+---
+
 # นโยบายความเป็นส่วนตัว — วุ้นแปลภาษา
 
 อัปเดตล่าสุด: 27 สิงหาคม 2026
