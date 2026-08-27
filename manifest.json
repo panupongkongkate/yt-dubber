@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "พากย์เรียลไทม์ YT",
+  "name": "วุ้นแปลภาษา",
   "version": "1.0.0",
-  "description": "พากย์แปลวิดีโอ YouTube เป็นภาษาของคุณแบบเรียลไทม์ (TTS ฟรี + Google Translate) — ใช้งานเฉพาะ YouTube",
+  "description": "วุ้นแปลภาษา — พากย์แปลวิดีโอ YouTube เป็นภาษาของคุณแบบเรียลไทม์ ฟรี ไม่ต้องมี API key (ใช้งานเฉพาะ YouTube)",
   "permissions": [
     "storage",
-    "tabs"
+    "activeTab"
   ],
   "host_permissions": [
     "https://*.youtube.com/*",
@@ -16,7 +16,19 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "พากย์เรียลไทม์ YT"
+    "default_title": "วุ้นแปลภาษา — พากย์ YouTube",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   },
   "content_scripts": [
     {

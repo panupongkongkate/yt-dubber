@@ -1,8 +1,8 @@
-# พากย์เรียลไทม์ YT
+# วุ้นแปลภาษา
 
 Chrome extension (MV3) พากย์แปลวิดีโอ YouTube เป็นภาษาของคุณแบบเรียลไทม์ — ฟรี ไม่ต้องสมัครสมาชิก ไม่มีโควต้า
 
-*Real-time YouTube dubber — a Chrome extension that translates and speaks video subtitles in your language, using only free services (no account, no API key). UI is in Thai.*
+*Wun Plae Phasa ("Translation Jelly") — a real-time YouTube dubber Chrome extension that translates and speaks video subtitles in your language, using only free services (no account, no API key). UI is in Thai.*
 
 ![ตัวอย่างการพากย์](tests/shot-e2e-mock.png)
 
@@ -15,7 +15,7 @@ Chrome extension (MV3) พากย์แปลวิดีโอ YouTube เป
 3. กด **Load unpacked** → เลือกโฟลเดอร์นี้ (`yt-dubber`)
 4. เปิดวิดีโอ YouTube ที่**มีคำบรรยาย (subtitle)** → กดไอคอน extension → ตั้งภาษา/เสียง → **เริ่มพากย์**
 
-เมื่อตั้งค่าแล้ว กด**ปุ่มเต้าหู้ในแถบเครื่องเล่น** (ขวาก่อนปุ่มขยายจอ — จุดเขียว = กำลังพากย์) เพื่อเปิด/ปิดพากย์ได้เลย ไม่ต้องเปิดหน้าต่าง extension อีก (ใช้ค่าตั้งล่าสุด)
+เมื่อตั้งค่าแล้ว กด**ปุ่มวุ้นในแถบเครื่องเล่น** (ขวาก่อนปุ่มขยายจอ — จุดเขียว = กำลังพากย์) เพื่อเปิด/ปิดพากย์ได้เลย ไม่ต้องเปิดหน้าต่าง extension อีก (ใช้ค่าตั้งล่าสุด)
 
 ## วิธีทำงาน
 
@@ -68,8 +68,8 @@ extension นี้แทรกสคริปต์เข้า MAIN world (`po
 |---|---|
 | `manifest.json` | MV3 manifest — YouTube only |
 | `pot-interceptor.js` | MAIN world — ดัก po_token จาก XHR/fetch ของ YouTube |
-| `content.js` | หน้าเว็บ — ดึงซับ, แปล, ตารางเวลา, เล่นเสียง, ducking, overlay, ปุ่มเต้าหู้บนแถบเครื่องเล่น |
-| `content.css` | สไตล์ overlay + ปุ่มเต้าหู้บนแถบเครื่องเล่น |
+| `content.js` | หน้าเว็บ — ดึงซับ, แปล, ตารางเวลา, เล่นเสียง, ducking, overlay, ปุ่มวุ้นบนแถบเครื่องเล่น |
+| `content.css` | สไตล์ overlay + ปุ่มวุ้นบนแถบเครื่องเล่น |
 | `background.js` | Service worker — Google Translate (gtx) + TTS ฟรี (Google translate_tts) |
 | `tests/` | สคริปต์ทดสอบ (test-network / test-browser / test-e2e-mock) — ไม่ได้ถูกโหลดเป็นส่วนหนึ่งของ extension |
 | `popup.html/js/css` | หน้าต่างตั้งค่า + ปุ่มเริ่ม/หยุด |

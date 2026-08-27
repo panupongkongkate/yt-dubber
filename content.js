@@ -457,7 +457,7 @@
     textEl.className = "dub-text";
     const stopBtn = document.createElement("button");
     stopBtn.className = "dub-stop";
-    stopBtn.title = "หยุดพาร์กเสียง";
+    stopBtn.title = "หยุดพากย์เสียง";
     stopBtn.textContent = "✕";
     stopBtn.addEventListener("click", () => stopDub());
     pillEl.append(dotEl, textEl, stopBtn);
@@ -476,18 +476,20 @@
     if (pillEl) { pillEl.remove(); pillEl = null; dotEl = null; textEl = null; }
   }
 
-  /* ================= ปุ่มเต้าหู้ในแถบเครื่องเล่น ================= */
+  /* ================= ปุ่มวุ้นในแถบเครื่องเล่น ================= */
 
-  // วาดเต้าหู้เองเป็น SVG ในไฟล์เลย (แท่งเอียง ๆ หน้านวล มีแพนแพลงบนหน้า) — ไม่ต้องโหลดรูป
-  const TOFU_SVG =
+  // วาดวุ้นเองเป็น SVG ในไฟล์เลย (โดมวุ้นเขียวมะพร้าว เอียงนิด ๆ มีเงามันวาว) — ไม่ต้องโหลดรูป
+  const JELLY_SVG =
     '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-    '<g transform="rotate(-18 12 12)">' +
-    '<rect x="5.2" y="6.2" width="13.6" height="11.6" rx="3.6" fill="#f5ecd0"/>' +
-    '<path d="M5.2 13.2h13.6v1a3.6 3.6 0 0 1-3.6 3.6H8.8a3.6 3.6 0 0 1-3.6-3.6z" fill="#e6dab4"/>' +
-    '<path d="M7.4 7.3q4.6-2 9.2 0l-1.5 3.1q-3.1-1.1-6.2 0z" fill="#ffffff" opacity="0.5"/>' +
-    '<circle cx="8.7" cy="12.1" r="0.85" fill="#ffffff" opacity="0.95"/>' +
-    '<circle cx="10.6" cy="12.5" r="0.5" fill="#ffffff" opacity="0.8"/>' +
-    '<rect x="5.2" y="6.2" width="13.6" height="11.6" rx="3.6" fill="none" stroke="#2a2a2a" stroke-width="1.3"/>' +
+    '<defs><linearGradient id="jelly-g" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="#8ce49a"/><stop offset="1" stop-color="#2e9e52"/>' +
+    "</linearGradient></defs>" +
+    '<g transform="rotate(-10 12 12)">' +
+    '<path d="M4.5 14.5a7.5 7.5 0 0 1 15 0v1.6a3.4 3.4 0 0 1-3.4 3.4H7.9a3.4 3.4 0 0 1-3.4-3.4z" fill="url(#jelly-g)"/>' +
+    '<path d="M7.2 9.2q2.1-3 5.2-2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.6"/>' +
+    '<circle cx="9" cy="12.6" r="0.85" fill="#ffffff" opacity="0.95"/>' +
+    '<circle cx="10.9" cy="13.1" r="0.5" fill="#ffffff" opacity="0.8"/>' +
+    '<path d="M4.5 14.5a7.5 7.5 0 0 1 15 0v1.6a3.4 3.4 0 0 1-3.4 3.4H7.9a3.4 3.4 0 0 1-3.4-3.4z" fill="none" stroke="#1e4d2b" stroke-width="1.3"/>' +
     "</g></svg>";
 
   let dubBtn = null;
@@ -518,7 +520,7 @@
     btn.title = "พากย์เสียง (คลิกเพื่อเริ่ม)";
     btn.setAttribute("aria-label", "พากย์เสียง (เปิด/ปิด)");
     btn.innerHTML =
-      '<span class="dub-btn-content">' + TOFU_SVG +
+      '<span class="dub-btn-content">' + JELLY_SVG +
       '<span class="dub-btn-indicator" aria-hidden="true"></span>' +
       '<span class="dub-btn-status">Off</span></span>';
     btn.addEventListener("click", onPlayerButtonClick);
@@ -707,7 +709,7 @@
 
   listenPot();
 
-  // ปุ่มเต้าหู้ในแถบเครื่องเล่น — YouTube สร้างแถบช้า/สร้างใหม่ได้ จึงตรวจซ้ำเบา ๆ ตลอด
+  // ปุ่มวุ้นในแถบเครื่องเล่น — YouTube สร้างแถบช้า/สร้างใหม่ได้ จึงตรวจซ้ำเบา ๆ ตลอด
   setupPlayerButton();
   setInterval(() => { if (!document.getElementById("dub-btn")) setupPlayerButton(); }, 1500);
 

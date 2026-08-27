@@ -138,7 +138,7 @@ async function refreshStatus() {
 }
 
 function renderToggle() {
-  els.toggle.textContent = running ? "หยุดพาร์กเสียง" : "พาร์กเสียง";
+  els.toggle.textContent = running ? "หยุดพากย์เสียง" : "เริ่มพากย์เสียง";
   els.toggle.classList.toggle("stop", running);
 }
 
