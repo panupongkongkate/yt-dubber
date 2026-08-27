@@ -6,7 +6,7 @@ Chrome extension (MV3) พากย์แปลวิดีโอ YouTube เป
 
 ![ตัวอย่างการพากย์](tests/shot-e2e-mock.png)
 
-สร้างใหม่จากแนวคิดของ "เต้าหู้แปลภาษา" (โค้ดใหม่หมด ไม่คัดลอกของเดิม) โดยเปลี่ยนเอนจินเสียงจาก server แบบจ่ายเงิน มาเป็น **TTS ฟรี** และให้ทำงานเฉพาะ YouTube
+ใช้บริการฟรีทั้งหมด — ซับจาก YouTube, แปลด้วย Google Translate, เสียงจาก Google TTS — ไม่ต้องตั้งค่า ไม่ต้องมี API key
 
 ## วิธีติดตั้ง
 
@@ -37,7 +37,7 @@ YouTube captionTracks ──► ดึงไฟล์ซับ (timedtext XML)
 ### po_token คืออะไร
 
 YouTube บังคับให้ request ดึงซับมี `pot` (po_token) ไม่งั้นตอบ 404/empty เฉยๆ
-extension นี้ใช้เทคนิคเดียวกับต้นฉบับ: แทรกสคริปต์เข้า MAIN world (`pot-interceptor.js`)
+extension นี้แทรกสคริปต์เข้า MAIN world (`pot-interceptor.js`)
 ดัก XHR/fetch ของหน้า แล้ว "กดปุ่ม CC สองครั้ง" เพื่อบังคับให้เครื่องเล่นยิง timedtext
 ที่มี pot ติดมา → ดักมาใช้
 

@@ -84,7 +84,7 @@
   /* ================= po_token ================= */
 
   function listenPot() {
-    // ทางที่ 1: CustomEvent จาก MAIN world (แบบเดียวกับต้นฉบับ)
+    // ทางที่ 1: CustomEvent จาก MAIN world
     window.addEventListener("dub:pot", (e) => {
       if (typeof e.detail === "string" && e.detail) state.pot = e.detail;
     });

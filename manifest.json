@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "พากย์เรียลไทม์ YT",
   "version": "1.0.0",
-  "description": "พากย์แปลวิดีโอ YouTube เป็นภาษาของคุณแบบเรียลไทม์ (TTS ฟรี + Google Translate) — สร้างใหม่จากแนวคิดเต้าหู้แปลภาษา ใช้งานเฉพาะ YouTube",
+  "description": "พากย์แปลวิดีโอ YouTube เป็นภาษาของคุณแบบเรียลไทม์ (TTS ฟรี + Google Translate) — ใช้งานเฉพาะ YouTube",
   "permissions": [
     "storage",
     "tabs"
