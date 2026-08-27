@@ -1,0 +1,87 @@
+/* content.css — overlay บนเครื่องเล่น ตามสไตล์แอพเดิม
+ * pill ดำโปร่งใส มุมขวาบน 12px, จุดสถานะ 7px (เขียว #22c55e เมื่อทำงาน) */
+
+#dub-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(480px, 60%);
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-family: "Segoe UI", "Noto Sans Thai", "Leelawadee UI", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  pointer-events: auto;
+  user-select: none;
+}
+
+/* ตกกลับไป body เมื่อไม่มี #movie_player */
+body > #dub-pill {
+  position: fixed;
+  top: 64px;
+}
+
+#dub-pill .dub-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transition: background 0.25s;
+}
+
+#dub-pill[data-mode="loading"] .dub-dot {
+  background: #fbbf24;
+  animation: dub-pulse 1s ease-in-out infinite;
+}
+
+#dub-pill[data-mode="running"] .dub-dot,
+#dub-pill[data-mode="speaking"] .dub-dot {
+  background: #22c55e;
+}
+
+#dub-pill[data-mode="error"] .dub-dot {
+  background: #ef4444;
+}
+
+#dub-pill .dub-text {
+  flex: 1 1 auto;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+#dub-pill.empty .dub-text {
+  display: none;
+}
+
+#dub-pill .dub-stop {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 11px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+#dub-pill .dub-stop:hover {
+  background: rgba(239, 68, 68, 0.85);
+}
+
+@keyframes dub-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}

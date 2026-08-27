@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="not-yt" class="notice hidden">
+    เปิด tab ที่เป็นวิดีโอ YouTube ก่อน แล้วค่อยกดใช้งาน
+  </div>
+
+  <main id="panel">
+    <header>
+      <h1>พาร์กเสียง</h1>
+      <span id="status-light" class="light idle"></span>
+    </header>
+
+    <div class="body">
+      <label class="field">
+        <span class="label">แปลเป็น</span>
+        <select id="lang" class="input">
+          <option value="th">ไทย</option>
+          <option value="en">อังกฤษ</option>
+          <option value="zh-CN">จีน (ตัวเต็ม)</option>
+          <option value="ja">ญี่ปุ่น</option>
+          <option value="ko">เกาหลี</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="label">เลือกเสียง</span>
+        <select id="voice" class="input"></select>
+      </label>
+
+      <label class="field row">
+        <span class="label">เบาเสียงวิดีโอตอนพากย์</span>
+        <input type="checkbox" id="duck" checked>
+      </label>
+
+      <label class="field" id="duckvol-row">
+        <span class="label">ระดับเสียงวิดีโอ</span>
+        <div class="slider-row">
+          <input type="range" id="duckvol" min="0" max="60" step="5">
+          <span id="duckvol-val" class="val"></span>
+        </div>
+      </label>
+
+      <label class="field row">
+        <span class="label">แสดงคำพากย์บนหน้าจอ</span>
+        <input type="checkbox" id="showtext" checked>
+      </label>
+
+      <button id="toggle" class="cta">พาร์กเสียง</button>
+
+      <div id="status" class="status"></div>
+    </div>
+  </main>
+
+  <footer>ทำงานเฉพาะ YouTube · แปลโดย Google Translate · เสียงโดย TTS ฟรี</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

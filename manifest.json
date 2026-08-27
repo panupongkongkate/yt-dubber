@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "พากย์เรียลไทม์ YT",
+  "version": "1.0.0",
+  "description": "พากย์แปลวิดีโอ YouTube เป็นภาษาของคุณแบบเรียลไทม์ (TTS ฟรี + Google Translate) — สร้างใหม่จากแนวคิดเต้าหู้แปลภาษา ใช้งานเฉพาะ YouTube",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "https://translate.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "พากย์เรียลไทม์ YT"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.youtube.com/*"
+      ],
+      "js": [
+        "pot-interceptor.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://*.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_end",
+      "all_frames": false
+    }
+  ]
+}
