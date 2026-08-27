@@ -38,6 +38,7 @@ const els = {
   light: $("status-light"),
   notYt: $("not-yt"),
   panel: $("panel"),
+  dl: $("dl"),
 };
 
 let running = false;
@@ -112,6 +113,8 @@ async function refreshStatus() {
   }
   running = !!(res && res.running);
   renderToggle();
+  // ปุ่มดาวน์โหลดซับโผล่เฉพาะตอนแปล/โหลดซับครบทุกบรรทัดแล้ว
+  els.dl.classList.toggle("hidden", !(res && res.cueCount > 0 && res.readyCount >= res.cueCount));
   els.light.className = "light " + (res ? (res.status || "idle") : "idle");
   if (!res) {
     els.status.textContent = "";
@@ -149,6 +152,28 @@ els.voice.addEventListener("change", saveSettings);
 els.duck.addEventListener("change", () => { syncDuckRow(); saveSettings(); });
 els.duckvol.addEventListener("input", () => { syncDuckRow(); saveSettings(); });
 els.showtext.addEventListener("change", saveSettings);
+
+els.dl.addEventListener("click", async () => {
+  if (ytTabId === null) return;
+  let res = null;
+  try {
+    res = await chrome.tabs.sendMessage(ytTabId, { type: "DUB_GET_SRT" });
+  } catch {
+    res = null;
+  }
+  if (!res || !res.ok || !res.srt) {
+    els.status.textContent = "⚠ ดาวน์โหลดไม่สำเร็จ";
+    return;
+  }
+  // ใส่ BOM ให้ player/notepad บน Windows อ่านภาษาไทยถูกต้อง
+  const blob = new Blob(["﻿" + res.srt], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = res.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+});
 
 els.toggle.addEventListener("click", async () => {
   if (ytTabId === null) return;

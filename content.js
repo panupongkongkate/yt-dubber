@@ -553,6 +553,32 @@
     removePill();
   }
 
+  /* ================= ส่งออกซับเป็น .srt ================= */
+
+  function fmtSrtTime(sec) {
+    const ms = Math.max(0, Math.round(sec * 1000));
+    const p = (n, w) => String(n).padStart(w, "0");
+    return `${p(Math.floor(ms / 3600000), 2)}:${p(Math.floor((ms % 3600000) / 60000), 2)}` +
+      `:${p(Math.floor((ms % 60000) / 1000), 2)},${p(ms % 1000, 3)}`;
+  }
+
+  function buildSrt() {
+    const total = state.cues.length;
+    if (!total || !state.cues.every((c) => c.status === "ready" || c.status === "done")) {
+      return { ok: false }; // ยังโหลด/แปลไม่ครบ
+    }
+    const lines = [];
+    state.cues.forEach((c, i) => {
+      lines.push(String(i + 1));
+      lines.push(`${fmtSrtTime(c.start)} --> ${fmtSrtTime(Math.max(c.end, c.start + 0.2))}`);
+      lines.push(c.translated || c.text);
+      lines.push("");
+    });
+    const title = (document.title || "").replace(/\s*-\s*YouTube\s*$/i, "").trim() || "subtitles";
+    const safe = title.replace(/[\\/:*?"<>|]+/g, "_").slice(0, 80);
+    return { ok: true, name: `${safe}.${state.settings ? state.settings.lang : "sub"}.srt`, srt: lines.join("\n") };
+  }
+
   /* ================= ข้อความจาก popup / background ================= */
 
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
@@ -582,6 +608,9 @@
       }
       case "GET_VIDEO_CURRENT_TIME":
         sendResponse(state.video ? state.video.currentTime : null);
+        break;
+      case "DUB_GET_SRT":
+        sendResponse(buildSrt());
         break;
       default:
         return false;

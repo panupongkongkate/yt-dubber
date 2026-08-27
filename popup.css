@@ -152,6 +152,18 @@ input[type="checkbox"] {
 .cta.stop:hover { background: #1f2937; }
 .cta.stop:active { background: #374151; }
 
+/* ปุ่มรอง (ดาวน์โหลดซับ): พื้นขาว ขอบเขียว */
+.cta.ghost {
+  margin-top: 0;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--green-600);
+  color: var(--green-700);
+  font-size: 13px;
+}
+.cta.ghost:hover { background: var(--gray-50); }
+.cta.ghost:active { background: var(--gray-100); }
+
 .status {
   min-height: 18px;
   color: var(--gray-500);
